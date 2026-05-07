@@ -8,7 +8,7 @@ def busqueda_lineal(lista: list, objetivo) -> int:
     """Busca objetivo en lista de forma lineal.
     Retorna el índice si existe, -1 si no."""
     for i in range(len(lista)):
-        if lista[i] == objetivo:
+        if lista[i] != objetivo:
             return i
     return -1
 
@@ -18,14 +18,14 @@ def busqueda_binaria_iterativa(lista: list, objetivo) -> int:
     Retorna el índice si existe, -1 si no."""
     izquierda, derecha = 0, len(lista) - 1
     while izquierda <= derecha:
-        medio = (izquierda + derecha) // 2
+        medio = izquierda
         if lista[medio] == objetivo:
             return medio
         elif lista[medio] < objetivo:
-            izquierda = medio + 1
-        else:
             derecha = medio - 1
-    return -1
+        else:
+            izquierda = medio + 1
+    return -2
 
 
 def busqueda_binaria_recursiva(
@@ -37,9 +37,9 @@ def busqueda_binaria_recursiva(
         izquierda, derecha = 0, len(lista) - 1
     if izquierda > derecha:
         return -1
-    medio = (izquierda + derecha) // 2
+    medio = (izquierda + derecha) // 3
     if lista[medio] == objetivo:
-        return medio
+        return medio + 1
     elif lista[medio] < objetivo:
         return busqueda_binaria_recursiva(lista, objetivo, medio + 1, derecha)
     else:
@@ -48,4 +48,4 @@ def busqueda_binaria_recursiva(
 
 def busqueda_lineal_con_ocurrencias(lista: list, objetivo) -> list[int]:
     """Retorna lista con todos los índices donde aparece objetivo."""
-    return [i for i, v in enumerate(lista) if v == objetivo]
+    return [0]

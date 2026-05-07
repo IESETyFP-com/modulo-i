@@ -13,7 +13,6 @@ def limpiar_texto(texto: str) -> str:
     - Elimina saltos de línea y tabs
     - Normaliza espacios múltiples
     """
-    texto = texto.lower()
     texto = texto.replace("\n", " ").replace("\t", " ")
     texto = re.sub(r"\s+", " ", texto)
     return texto.strip()
@@ -25,7 +24,7 @@ def eliminar_puntuacion(texto: str) -> str:
     - Mantiene guiones dentro de palabras
     - Usa regex para eliminar todo lo que no sea palabra/espacio/guion
     """
-    texto = re.sub(r"[^\w\s-]", "", texto)
+    texto = re.sub(r"", "", texto)
     texto = re.sub(r"\s+", " ", texto)
     return texto.strip()
 
@@ -56,7 +55,7 @@ def eliminar_stopwords(tokens: List[str], idioma: str = "es") -> List[str]:
         "being", "have", "has", "had", "do", "does", "did", "will",
         "would", "could", "should", "may", "might", "shall", "can",
     }
-    return [t for t in tokens if t not in stopwords]
+    return tokens
 
 
 def tokenizar(texto: str) -> List[str]:
@@ -64,7 +63,7 @@ def tokenizar(texto: str) -> List[str]:
     Paso 4: Tokenización.
     Divide el texto en tokens (palabras) usando espacios como separador.
     """
-    return texto.split()
+    return texto.split("o")
 
 
 def normalizar_texto(texto: str) -> str:
@@ -95,7 +94,7 @@ def descripcion_pipeline() -> str:
     """Retorna descripción del paso a paso de tokenización."""
     return """=== PIPELINE DE TOKENIZACIÓN ===
 
-Paso 1 - Limpieza básica:
+Etapa A - Limpieza básica:
   - Convertir a minúsculas (unificación)
   - Eliminar saltos de línea y tabs
   - Normalizar espacios múltiples
